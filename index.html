@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Mi Reina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pocoyo-blue: #00AEEF;
+            --pocoyo-yellow: #F9D800;
+            --pocoyo-pink: #EF4089;
+            --pocoyo-orange: #F58220;
+        }
+
+        /* Ajustes para que no haya scroll horizontal en el cel */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--pocoyo-blue);
+            color: white;
+            padding: 15px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.9em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Cuadrícula de juegos optimizada para 2 columnas en móvil */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 80px; /* Espacio para el botón */
+        }
+
+        .game-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 15px;
+            border: 3px solid var(--pocoyo-blue);
+            font-size: 0.9em;
+            box-shadow: 0 4px 0 var(--pocoyo-blue);
+            transition: transform 0.2s;
+        }
+
+        .game-card:active {
+            transform: scale(0.95);
+        }
+
+        /* Botón fijo abajo para que siempre lo vea */
+        #magic-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            padding: 18px;
+            font-size: 18px;
+            font-family: 'Fredoka One', cursive;
+            background-color: var(--pocoyo-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 6px 15px rgba(239, 64, 137, 0.4);
+            z-index: 10;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* Pantalla de Sorpresa a pantalla completa */
+        #celebration {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .felicitacion {
+            font-size: 2.2em;
+            color: var(--pocoyo-blue);
+            font-family: 'Fredoka One', cursive;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .compliment {
+            font-size: 1.8em;
+            color: var(--pocoyo-pink);
+            font-weight: bold;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            transition: opacity 0.5s;
+        }
+
+        .pocoyo-img { 
+            width: 180px; 
+            margin-top: 20px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .confetti {
+            position: fixed;
+            z-index: 101;
+            font-size: 25px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mundo de Juegos de Pocoyó</h1>
+</header>
+
+<div class="container">
+    <div class="games-grid">
+        <div class="game-card" onclick="alert('¡Cargando Juego 1!')">🦆<br>Pato Jump</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 2!')">🐘<br>Elly Puzzle</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 3!')">🏎️<br>Pocoyó Race</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 4!')">🐙<br>Fred Lab</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 5!')">🐶<br>Loula Catch</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 6!')">🎈<br>Balloon Pop</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 7!')">🎵<br>Music Box</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 8!')">🟦<br>Shape Match</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 9!')">🎨<br>Color Fun</div>
+        <div class="game-card" onclick="alert('¡Cargando Juego 10!')">⭐<br>Star Catcher</div>
+    </div>
+
+    <button id="magic-button" onclick="startSurprise()">¡Toca para tu regalo! ✨</button>
+</div>
+
+<div id="celebration">
+    <div class="felicitacion">¡FELIZ DÍA DE LA MUJER! 🌸</div>
+    <div class="compliment" id="compliment-text"></div>
+    <img src="https://i.pinimg.com/originals/1b/30/84/1b3084666352495b68df726248354c4f.png" class="pocoyo-img" alt="Pocoyo">
+</div>
+
+<script>
+    const compliments = [
+        "Eres la diosa más hermosa",
+        "Mi reina",
+        "Mi todo",
+        "Mi novia",
+        "eres la mejor novia del mundooooo",
+        "Quiero toda mi vida a tu lado",
+        "Divina",
+        "La más preciosa",
+        "Mi mundo entero"
+    ];
+
+    function startSurprise() {
+        document.getElementById('celebration').style.display = 'flex';
+        
+        // Iniciar lluvia de corazones/flores
+        setInterval(createConfetti, 400);
+
+        let index = 0;
+        const textElement = document.getElementById('compliment-text');
+
+        function changeText() {
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = compliments[index];
+                textElement.style.opacity = 1;
+                index = (index + 1) % compliments.length;
+            }, 500);
+        }
+
+        changeText();
+        setInterval(changeText, 3000);
+    }
+
+    function createConfetti() {
+        const icons = ["❤️", "🌸", "✨", "🍭", "👑"];
+        const icon = document.createElement('div');
+        icon.className = 'confetti';
+        icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+        icon.style.left = Math.random() * 100 + 'vw';
+        icon.style.top = '-50px';
+        icon.style.transition = 'top 4s linear, transform 4s linear';
+        
+        document.body.appendChild(icon);
+
+        setTimeout(() => {
+            icon.style.top = '110vh';
+            icon.style.transform = `rotate(${Math.random() * 360}deg)`;
+        }, 50);
+
+        setTimeout(() => icon.remove(), 4000);
+    }
+</script>
+
+</body>
+</html>
